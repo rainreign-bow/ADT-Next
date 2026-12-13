@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ant -f build-plugin.xml -Declipse.home=C:\eclipse -Divy.jar=C:\path\ivy-2.5.x.jar -->
+<project name="adtnext-plugin" default="jar" basedir=".">
+    <property name="version" value="0.6.0"/>
+    <property name="eclipse.plugins" location="${eclipse.home}/plugins"/>
+
+    <target name="engine">
+        <delete dir="build-plugin"/>
+        <mkdir dir="build-plugin/engine-classes"/>
+        <mkdir dir="dist/engine"/>
+        <javac srcdir="engine/src" destdir="build-plugin/engine-classes" release="17" encoding="UTF-8"
+               includeantruntime="false" debug="true"/>
+        <jar destfile="dist/engine/adtnext-engine.jar" basedir="build-plugin/engine-classes"/>
+        <copy file="engine/build-android.xml" todir="dist/engine"/>
+        <copy file="${ivy.jar}" tofile="dist/engine/ivy.jar"/>
+    </target>
+
+    <target name="jar" depends="engine">
+        <fail message="Folder plugins tidak ada: ${eclipse.plugins}">
+            <condition><not><available file="${eclipse.plugins}" type="dir"/></not></condition>
+        </fail>
+        <mkdir dir="build-plugin/classes"/>
+        <javac srcdir="plugin/src" destdir="build-plugin/classes" release="17" encoding="UTF-8"
+               includeantruntime="false" debug="true">
+            <classpath>
+                <fileset dir="${eclipse.plugins}" includes="*.jar"/>
+                <pathelement location="dist/engine/adtnext-engine.jar"/>
+            </classpath>
+        </javac>
+        <jar destfile="dist/com.adtnext.eclipse_${version}.jar" manifest="plugin/META-INF/MANIFEST.MF">
+            <fileset dir="build-plugin/classes"/>
+            <fileset dir="build-plugin/engine-classes"/>
+            <fileset dir="plugin" includes="plugin.xml,icons/**"/>
+            <zipfileset dir="dist/engine" prefix="engine"/>
+        </jar>
+    </target>
+</project>

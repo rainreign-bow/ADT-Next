@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+  <extension id="nature" name="ADT Next Android" point="org.eclipse.core.resources.natures">
+    <runtime><run class="com.adtnext.eclipse.AndroidNature"/></runtime>
+    <builder id="com.adtnext.eclipse.builder"/>
+  </extension>
+  <extension id="builder" name="Android Resource Builder" point="org.eclipse.core.resources.builders">
+    <builder hasNature="true"><run class="com.adtnext.eclipse.ResourceBuilder"/></builder>
+  </extension>
+  <extension id="problem" name="Android Problem" point="org.eclipse.core.resources.markers">
+    <super type="org.eclipse.core.resources.problemmarker"/>
+    <persistent value="true"/>
+  </extension>
+  <extension point="org.eclipse.jdt.core.classpathContainerInitializer">
+    <classpathContainerInitializer id="com.adtnext.eclipse.ANDROID" class="com.adtnext.eclipse.AndroidClasspath"/>
+    <classpathContainerInitializer id="com.android.ide.eclipse.adt.ANDROID_FRAMEWORK" class="com.adtnext.eclipse.AndroidClasspath"/>
+    <classpathContainerInitializer id="com.android.ide.eclipse.adt.LIBRARIES" class="com.adtnext.eclipse.AndroidClasspath"/>
+    <classpathContainerInitializer id="com.android.ide.eclipse.adt.DEPENDENCIES" class="com.adtnext.eclipse.AndroidClasspath"/>
+  </extension>
+  <extension point="org.eclipse.core.runtime.preferences">
+    <initializer class="com.adtnext.eclipse.PrefPage$Defaults"/>
+  </extension>
+  <extension point="org.eclipse.ui.preferencePages">
+    <page id="com.adtnext.eclipse.prefs" name="ADT Next" class="com.adtnext.eclipse.PrefPage"/>
+  </extension>
+  <extension point="org.eclipse.ui.newWizards">
+    <category id="com.adtnext.eclipse.category" name="Android (ADT Next)"/>
+    <wizard id="com.adtnext.eclipse.newProject" name="Android Project" category="com.adtnext.eclipse.category"
+            class="com.adtnext.eclipse.NewProjectWizard" project="true"/>
+    <wizard id="com.adtnext.newxml" name="Android XML File" category="com.adtnext.eclipse.category"
+            class="com.adtnext.eclipse.NewXmlWizard"/>
+  </extension>
+  <extension point="org.eclipse.ui.commands">
+    <command id="com.adtnext.run" name="Run on Android Device"/>
+    <command id="com.adtnext.debug" name="Build Debug APK"/>
+    <command id="com.adtnext.clean" name="Clean Android Build"/>
+    <command id="com.adtnext.convert" name="Convert to ADT Next Project"/>
+    <command id="com.adtnext.sync" name="Sync (R.java dan Library)"/>
+    <command id="com.adtnext.logcat" name="Logcat"/>
+    <command id="com.adtnext.sdk" name="SDK Manager"/>
+    <command id="com.adtnext.wifi" name="Perangkat Wi-Fi"/>
+    <command id="com.adtnext.xml" name="New Android XML File"/>
+  </extension>
+  <extension point="org.eclipse.ui.handlers">
+    <handler commandId="com.adtnext.run" class="com.adtnext.eclipse.Actions$Run"/>
+    <handler commandId="com.adtnext.debug" class="com.adtnext.eclipse.Actions$Build"/>
+    <handler commandId="com.adtnext.clean" class="com.adtnext.eclipse.Actions$Clean"/>
+    <handler commandId="com.adtnext.convert" class="com.adtnext.eclipse.Actions$Convert"/>
+    <handler commandId="com.adtnext.sync" class="com.adtnext.eclipse.Actions$Sync"/>
+    <handler commandId="com.adtnext.logcat" class="com.adtnext.eclipse.Actions$Logcat"/>
+    <handler commandId="com.adtnext.sdk" class="com.adtnext.eclipse.SdkDialog$Open"/>
+    <handler commandId="com.adtnext.wifi" class="com.adtnext.eclipse.WifiDialog$Open"/>
+    <handler commandId="com.adtnext.xml" class="com.adtnext.eclipse.NewXmlWizard$Open"/>
+  </extension>
+  <extension point="org.eclipse.ui.bindings">
+    <key commandId="com.adtnext.run" schemeId="org.eclipse.ui.defaultAcceleratorConfiguration" sequence="M1+M3+R"/>
+  </extension>
+  <extension point="org.eclipse.ui.menus">
+    <menuContribution locationURI="menu:org.eclipse.ui.main.menu?after=additions">
+      <menu label="ADT Next" id="com.adtnext.menu">
+        <command commandId="com.adtnext.run"/>
+        <command commandId="com.adtnext.debug"/>
+        <command commandId="com.adtnext.clean"/>
+        <command commandId="com.adtnext.sync"/>
+        <command commandId="com.adtnext.logcat"/>
+        <separator name="s1" visible="true"/>
+        <command commandId="com.adtnext.sdk"/>
+        <command commandId="com.adtnext.xml"/>
+        <command commandId="com.adtnext.wifi"/>
+        <command commandId="com.adtnext.convert"/>
+      </menu>
+    </menuContribution>
+    <menuContribution locationURI="popup:org.eclipse.ui.popup.any?after=additions">
+      <menu label="ADT Next" id="com.adtnext.popup">
+        <command commandId="com.adtnext.run"/>
+        <command commandId="com.adtnext.debug"/>
+        <command commandId="com.adtnext.clean"/>
+        <command commandId="com.adtnext.sync"/>
+        <command commandId="com.adtnext.logcat"/>
+        <command commandId="com.adtnext.convert"/>
+      </menu>
+    </menuContribution>
+    <menuContribution locationURI="toolbar:org.eclipse.ui.main.toolbar?after=additions">
+      <toolbar id="com.adtnext.toolbar">
+        <command commandId="com.adtnext.run" label="Run Android" tooltip="Build, install, dan buka di HP" style="push" mode="FORCE_TEXT"/>
+        <command commandId="com.adtnext.sdk" label="SDK Manager" style="push" mode="FORCE_TEXT"/>
+        <command commandId="com.adtnext.wifi" label="Wi-Fi" style="push" mode="FORCE_TEXT"/>
+      </toolbar>
+    </menuContribution>
+  </extension>
+  <extension point="org.eclipse.debug.ui.launchShortcuts">
+    <shortcut id="com.adtnext.shortcut" label="Android Application" class="com.adtnext.eclipse.Actions$Shortcut"
+              modes="run" icon="icons/android.png">
+      <contextualLaunch>
+        <enablement>
+          <with variable="selection"><count value="1"/><iterate><adapt type="org.eclipse.core.resources.IResource">
+            <or>
+              <test property="org.eclipse.core.resources.projectNature" value="com.adtnext.eclipse.nature"/>
+              <test property="org.eclipse.core.resources.projectNature" value="com.android.ide.eclipse.adt.AndroidNature"/>
+              <test property="org.eclipse.core.resources.projectNature" value="org.eclipse.jdt.core.javanature"/>
+            </or>
+          </adapt></iterate></with>
+        </enablement>
+      </contextualLaunch>
+    </shortcut>
+  </extension>
+  <extension point="org.eclipse.ui.views">
+    <view id="com.adtnext.preview" name="ADT Next Preview" class="com.adtnext.eclipse.PreviewView" icon="icons/android.png"/>
+  </extension>
+  <extension point="org.eclipse.ui.propertyPages">
+    <page id="com.adtnext.android" name="Android" class="com.adtnext.eclipse.AndroidPropertyPage">
+      <enabledWhen><adapt type="org.eclipse.core.resources.IProject"/></enabledWhen>
+    </page>
+  </extension>
+  <extension point="org.eclipse.ui.bindings">
+    <key commandId="com.adtnext.xml" sequence="M1+M3+N"
+        schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"/>
+  </extension>
+</plugin>

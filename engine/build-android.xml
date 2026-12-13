@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pintu masuk ADT Next untuk Ant. Logika build ada di adtnext-engine.jar. -->
+<project name="adtnext" default="debug">
+    <dirname property="engine.dir" file="${ant.file.adtnext}"/>
+    <property environment="env"/>
+    <property file="${basedir}/local.properties"/>
+    <property name="sdk.dir" value="${env.ANDROID_HOME}"/>
+    <property name="app.name" value="${ant.project.name}"/>
+    <property name="adb.device" value=""/>
+    <property name="offline" value="false"/>
+    <property name="zipalign.page" value=""/>
+    <property name="adtnext.home" location="${user.home}/.adtnext"/>
+
+    <macrodef name="engine">
+        <attribute name="target"/>
+        <sequential>
+            <java classname="com.adtnext.engine.Build" classpath="${engine.dir}/adtnext-engine.jar"
+                  fork="true" failonerror="true">
+                <sysproperty key="adtnext.sdk" value="${sdk.dir}"/>
+                <sysproperty key="adtnext.name" value="${app.name}"/>
+                <sysproperty key="adtnext.device" value="${adb.device}"/>
+                <sysproperty key="adtnext.offline" value="${offline}"/>
+                <sysproperty key="adtnext.zipalign" value="${zipalign.page}"/>
+                <sysproperty key="adtnext.home" value="${adtnext.home}"/>
+                <sysproperty key="adtnext.ivy" value="${engine.dir}/ivy.jar"/>
+                <arg value="@{target}"/>
+                <arg file="${basedir}"/>
+            </java>
+        </sequential>
+    </macrodef>
+
+    <target name="resources"><engine target="resources"/></target>
+    <target name="debug"><engine target="debug"/></target>
+    <target name="install"><engine target="install"/></target>
+    <target name="run"><engine target="run"/></target>
+    <target name="clean"><engine target="clean"/></target>
+</project>

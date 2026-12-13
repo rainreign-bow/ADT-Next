@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hello ADT Next</string>
+    <string name="hello">Halo dari ADT Next!</string>
+    <string name="tap">Ketuk saya</string>
+    <string name="tapped">Diketuk %1$d kali</string>
+</resources>
